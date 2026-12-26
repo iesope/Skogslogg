@@ -12,7 +12,7 @@
 
 ## Screenshots
 
-The finds shown are examples.
+Shown in dark mode, which follows your phone's setting. The finds shown are examples.
 
 | Your progress | Browse and tick off | Read about a species |
 |:---:|:---:|:---:|
