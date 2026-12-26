@@ -16,9 +16,9 @@ Shown in dark mode, which follows your phone's setting. The finds shown are exam
 
 | Your progress | Browse and tick off | Read about a species |
 |:---:|:---:|:---:|
-| <img src="docs/home.jpg" width="250" alt="Home screen with rank, points and badges"> | <img src="docs/cards.jpg" width="250" alt="Cards with filters"> | <img src="docs/detail.jpg" width="250" alt="Moose entry with photo and stats"> |
+| <img src="docs/home-dark.jpg" width="250" alt="Home screen with rank, points and badges"> | <img src="docs/cards-dark.jpg" width="250" alt="Cards with filters"> | <img src="docs/detail-dark.jpg" width="250" alt="Moose entry with photo and stats"> |
 | **How to spot it** | **Badges** | **Norsk** |
-| <img src="docs/spot.jpg" width="250" alt="Tracks, droppings and signs"> | <img src="docs/badges.jpg" width="250" alt="Badge collection"> | <img src="docs/norsk.jpg" width="250" alt="Red fox entry in Norwegian"> |
+| <img src="docs/spot-dark.jpg" width="250" alt="Tracks, droppings and signs"> | <img src="docs/badges-dark.jpg" width="250" alt="Badge collection"> | <img src="docs/norsk-dark.jpg" width="250" alt="Red fox entry in Norwegian"> |
 
 ## What you can do
 
