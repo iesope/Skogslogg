@@ -10,7 +10,7 @@ faces=''
 os.makedirs('assets/fonts',exist_ok=True)
 for fam,pk,ws in [('Alegreya','alegreya',(700,800)),('Nunito Sans','nunito-sans',(400,600,700))]:
     for w in ws:
-        f=f'{pk}-latin-{w}-normal.woff2';shutil.copy(f'fonts/fontsource-{pk}-5.0.8/package/files/{f}','assets/fonts/'+f)
+        f=f'{pk}-latin-{w}-normal.woff2';shutil.copy('../fonts/'+f,'assets/fonts/'+f)
         faces+=f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:swap;src:url(fonts/{f}) format('woff2')}}"
 # nothing that needs the internet
 rep(',el("p",{},el("a",{href:"https://en.wikipedia.org/w/index.php?search="+encodeURIComponent(a.la),target:"_blank",rel:"noopener",textContent:L("More information")}))','')

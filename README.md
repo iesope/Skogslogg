@@ -93,7 +93,10 @@ Do your logging in the home screen app: it keeps its own sightings, separate fro
 ## Credits
 Photos are by many authors under their own licences. See [CREDITS.md](CREDITS.md).
 
+## Licence
+The code and text are licensed under the [GNU GPL 3.0](LICENSE). Photos keep their own licences, listed in [CREDITS.md](CREDITS.md). The fonts use the SIL Open Font License, in `fonts/`.
+
 ## For developers
 After changing `index.html`, photos, fonts or the `web-*.js` files, run `python3 pwa.py` to rebuild the home screen version.
 
-`android/build.sh <version code> <version name>`, with `KEYSTORE` and `KEYPASS` set. Needs the Android SDK tools and the Fontsource Alegreya and Nunito Sans 5.0.8 packages in `android/fonts/`.
+`bash android/build.sh` builds an unsigned app; set `KEYSTORE` and `KEYPASS` to sign it. Needs Python 3, a JDK and the Android SDK tools packaged by Debian. The version is set in `android/AndroidManifest.xml`.

@@ -1,0 +1,28 @@
+# Draft build recipe for F-Droid (goes in fdroiddata as metadata/no.skogslogg.app.yml). Not yet run by F-Droid.
+Categories:
+  - Science & Education
+License: GPL-3.0-only
+SourceCode: https://github.com/iesope/Skogslogg
+IssueTracker: https://github.com/iesope/Skogslogg/issues
+
+AutoName: Skogslogg
+
+RepoType: git
+Repo: https://github.com/iesope/Skogslogg.git
+
+Builds:
+  - versionName: '1.0'
+    versionCode: 10
+    commit: v1.0
+    sudo:
+      - apt-get update
+      - apt-get install -y aapt zipalign apksigner dalvik-exchange android-sdk-platform-23 default-jdk-headless python3
+    output: android/out/a.apk
+    scandelete:
+      - Skogslogg.apk
+    build: bash android/build.sh
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '1.0'
+CurrentVersionCode: 10
