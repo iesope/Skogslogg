@@ -14,10 +14,10 @@
 
 Shown in dark mode, which follows your phone's setting. The finds shown are examples.
 
-| Your progress | Browse and tick off | Read about a species |
+| Your progress | Browse and tick off | See statistics about a species |
 |:---:|:---:|:---:|
 | <img src="docs/home-dark.jpg" width="250" alt="Home screen with rank, points and badges"> | <img src="docs/cards-dark.jpg" width="250" alt="Cards with filters"> | <img src="docs/detail-dark.jpg" width="250" alt="Moose entry with photo and stats"> |
-| **How to spot it** | **Badges** | **Norsk** |
+| **How to spot it** | **Earn badges as you progress** | **Norsk** |
 | <img src="docs/spot-dark.jpg" width="250" alt="Tracks, droppings and signs"> | <img src="docs/badges-dark.jpg" width="250" alt="Badge collection"> | <img src="docs/norsk-dark.jpg" width="250" alt="Red fox entry in Norwegian"> |
 
 ## What you can do
