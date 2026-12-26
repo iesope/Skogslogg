@@ -89,7 +89,6 @@ Do your logging in the home screen app: it keeps its own sightings, separate fro
 ## Please note
 - **Never use this app to decide whether a mushroom, berry or plant is safe to eat.**
 - Look, don't touch. Keep your distance from animals and nests, and leave rare plants where they grow.
-- Most descriptions have not been fact-checked, and the Norwegian text has not been checked by a native speaker.
 
 ## Credits
 Photos are by many authors under their own licences. See [CREDITS.md](CREDITS.md).
