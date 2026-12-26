@@ -1,0 +1,6 @@
+*.jks
+*.keystore
+android/obj/
+android/out/
+android/assets/
+android/fonts/
