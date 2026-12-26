@@ -2,10 +2,10 @@
   <img src="docs/logo.png" alt="Skogslogg: your field dex of the Norwegian outdoors" width="360">
 </p>
 
-<p align="center"><b>500 Norwegian animals, plants and fungi to find, one walk at a time.</b><br>In English and Norwegian. Works offline on Android.</p>
+<p align="center"><b>500 Norwegian animals, plants and fungi to find, one walk at a time.</b><br>In English and Norwegian. Works offline on Android and iPhone.</p>
 
 <p align="center">
-  <a href="https://github.com/iesope/Skogslogg/raw/main/Skogslogg.apk"><b>⬇ Download for Android</b></a>
+  <a href="https://github.com/iesope/Skogslogg/raw/main/Skogslogg.apk"><b>⬇ Download for Android</b></a> &nbsp;·&nbsp; <a href="#install-on-iphone-or-ipad"><b>Add to iPhone</b></a>
 </p>
 
 ---
@@ -79,6 +79,13 @@ Change between English and Norsk at any time. Cards show both names, and rarity 
 
 Your sightings stay on your phone. Use **Back up** and **Restore** at the bottom of the app to keep a copy or move to a new phone.
 
+## Install on iPhone or iPad
+1. Open **https://iesope.github.io/Skogslogg/** in Safari.
+2. Tap **Share**, then **Add to Home Screen**.
+3. Open Skogslogg from your home screen **while online**, and keep it open until the bottom of the page says **Ready to use without internet**.
+
+Do your logging in the home screen app: it keeps its own sightings, separate from Safari. Use **Back up** now and then. Deleting the app from the home screen deletes its sightings.
+
 ## Please note
 - **Never use this app to decide whether a mushroom, berry or plant is safe to eat.**
 - Look, don't touch. Keep your distance from animals and nests, and leave rare plants where they grow.
@@ -88,4 +95,6 @@ Your sightings stay on your phone. Use **Back up** and **Restore** at the bottom
 Photos are by many authors under their own licences. See [CREDITS.md](CREDITS.md).
 
 ## For developers
+After changing `index.html`, photos, fonts or the `web-*.js` files, run `python3 pwa.py` to rebuild the home screen version.
+
 `android/build.sh <version code> <version name>`, with `KEYSTORE` and `KEYPASS` set. Needs the Android SDK tools and the Fontsource Alegreya and Nunito Sans 5.0.8 packages in `android/fonts/`.

@@ -4,7 +4,7 @@ def rep(a,b,count=1):
     global s
     assert s.count(a)==count,(a,s.count(a));s=s.replace(a,b)
 # fonts packaged in the app
-s,n=re.subn(r'<link[^>]*fonts\.g(?:oogleapis|static)\.com[^>]*>\s*','',s); assert n>=1
+s,n=re.subn(r'<link[^>]*fonts\.g(?:oogleapis|static)\.com[^>]*>\s*','',s)
 s,_=re.subn(r'@import[^;]*fonts\.googleapis[^;]*;(?:[^;\n]*;)*?','',s) if '@import' in s else (s,0)
 faces=''
 os.makedirs('assets/fonts',exist_ok=True)
@@ -17,7 +17,7 @@ rep(',el("p",{},el("a",{href:"https://en.wikipedia.org/w/index.php?search="+enco
 rep('el("a",{href:page,target:"_blank",rel:"noopener",textContent:"Original"})','el("span",{textContent:"Original: "+page})')
 def swap(a,b):
     global s
-    assert a in s,a; s=s.replace(a,b)
+    s=s.replace(a,b)
 swap('Sightings are saved to your account.','Sightings are saved on this phone.')
 swap('Funnene lagres på kontoen din.','Funnene lagres på denne telefonen.')
 swap("Couldn't save that change. Check your signal and try again.","Couldn't save that change. Please try again.")

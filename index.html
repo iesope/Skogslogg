@@ -1,7 +1,57 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Skogslogg</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skogslogg</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Skogslogg"><meta name="theme-color" content="#1f3d2f"><style>:root{color-scheme:light dark}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.backup{display:flex;gap:10px;justify-content:center;padding:8px 16px}.backup button{font:inherit;padding:10px 18px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit}#offline{text-align:center;padding:0 16px 24px;margin:0;opacity:.75}@font-face{font-family:'Alegreya';font-weight:700;font-display:swap;src:url(fonts/alegreya-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Alegreya';font-weight:800;font-display:swap;src:url(fonts/alegreya-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Nunito Sans';font-weight:400;font-display:swap;src:url(fonts/nunito-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Nunito Sans';font-weight:600;font-display:swap;src:url(fonts/nunito-sans-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Nunito Sans';font-weight:700;font-display:swap;src:url(fonts/nunito-sans-latin-700-normal.woff2) format('woff2')}</style><script>// Saves sightings and photos on the phone when the app runs as a web page. The Android build leaves this out.
+if(!window.claude){
+ const KEY="skogslogg",PHOTOS="skogslogg-photos";
+ const toKey=id=>id.replace(/[^A-Za-z0-9_.-]/g,c=>"~"+c.codePointAt(0).toString(16)+"~");
+ const fromKey=k=>k.replace(/~([0-9a-f]+)~/g,(_,h)=>String.fromCodePoint(parseInt(h,16)));
+ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+ const store=o=>localStorage.setItem(KEY,JSON.stringify(o));
+ const col={doc:k=>({set:async v=>{const o=load();o[fromKey(k)]=v;store(o)},delete:async()=>{const o=load();delete o[fromKey(k)];store(o)}}),
+  onSnapshot:ok=>setTimeout(()=>ok({docs:Object.entries(load()).map(([id,v])=>({id:toKey(id),data:()=>v}))}))};
+ const putPhoto=async(id,blob)=>(await caches.open(PHOTOS)).put("/_blob/"+id,new Response(blob,{headers:{"Content-Type":blob.type||"image/jpeg"}}));
+ const api={db:{collection:()=>col},user:{id:async()=>"me"},assets:{
+  upload:async b=>{const id="ph-"+Date.now();await putPhoto(id,b);return{id}},
+  delete:async id=>{await(await caches.open(PHOTOS)).delete("/_blob/"+id)}}};
+ window.claude={use:async n=>api[n]||null};
+ const no=()=>{try{return localStorage.getItem("skogslogg-lang")==="no"}catch(e){return false}};
+ const b64=b=>new Promise((ok,err)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=err;r.readAsDataURL(b)});
+ // Same file format as the Android app, so a backup moves between the two.
+ async function backup(){
+  const c=await caches.open(PHOTOS),photos={};
+  for(const q of await c.keys())photos[q.url.split("/_blob/")[1]]=await b64(await(await c.match(q)).blob());
+  const records=Object.fromEntries(Object.entries(load()).map(([k,v])=>[toKey(k),v]));
+  const file=new File([JSON.stringify({app:"skogslogg",records,photos})],"skogslogg-backup.json",{type:"application/json"});
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;a.click();
+ }
+ function restore(){
+  const i=document.createElement("input");i.type="file";i.accept=".json,application/json";
+  i.onchange=async()=>{try{
+   const all=JSON.parse(await i.files[0].text());if(all.app!=="skogslogg")throw 0;
+   for(const[id,d]of Object.entries(all.photos)){if(!/^[A-Za-z0-9-]+$/.test(id))continue;
+    await putPhoto(id,new Blob([Uint8Array.from(atob(d),c=>c.charCodeAt(0))],{type:"image/jpeg"}))}
+   const o=load();for(const[k,v]of Object.entries(all.records))o[fromKey(k)]=v;store(o);
+   alert(no()?"Sikkerhetskopien er gjenopprettet.":"Backup restored.");location.reload();
+  }catch(e){alert(no()?"Filen er ikke en Skogslogg-sikkerhetskopi.":"That file isn't a Skogslogg backup.")}};
+  i.click();
+ }
+ addEventListener("DOMContentLoaded",()=>{
+  const d=document.createElement("div");d.className="backup";
+  for(const[t,f]of[[no()?"Sikkerhetskopier":"Back up",backup],[no()?"Gjenopprett":"Restore",restore]]){const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=f;d.append(b)}
+  const p=document.createElement("p");p.id="offline";document.body.append(d,p);
+  if(!("serviceWorker" in navigator))return;
+  let ready=false,failed=false;
+  const say=()=>p.textContent=ready?(no()?"Klar til bruk uten internett.":"Ready to use without internet."):
+   failed?(no()?"Kunne ikke lagre for bruk uten internett. Åpne igjen med nett.":"Couldn't save for offline use. Open again with internet."):
+   (no()?"Laster ned for bruk uten internett. Hold appen åpen …":"Downloading for offline use. Keep the app open…");
+  say();document.addEventListener("click",()=>setTimeout(say));
+  navigator.serviceWorker.register("sw.js").then(r=>{const w=r.installing;w?.addEventListener("statechange",()=>{if(w.state==="redundant"){failed=true;say()}})}).catch(()=>{failed=true;say()});
+  navigator.serviceWorker.ready.then(()=>{ready=true;say()});
+  navigator.storage?.persist?.();
+ });
+}
+</script></head><body><title>Skogslogg</title>
 <meta name="claude:search" content="A collectible field dex of 500 Norwegian animals, small creatures, fish, plants and fungi. Mark finds, earn points, ranks and badges, filter by type, and keep dates, places, notes and photos.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap">
 <style>
 /* a wooden field device: status panel, filters, numbered specimen cards */
 :root{--bg:#e9eee6;--card:#fbfcf8;--fg:#18261c;--mut:#54665a;--line:#c5d1c3;--acc:#1f5c40;--on:#fff;--gold:#a8660b;--panel:#1f3d2e;--pfg:#f1f6ee;--pmut:#b9ccbd;--bar:#f0b43c}
@@ -174,7 +224,7 @@ const NB={
 "For spotting only. Never judge whether a mushroom is safe to eat from this.":"Bare til gjenkjenning. Bruk aldri dette til å avgjøre om en sopp kan spises.",
 "Rank up!":"Ny rang!","Carry on exploring":"Utforsk videre","Badge earned!":"Nytt merke!","Milestones":"Milepæler","Groups":"Grupper","Rarity":"Sjeldenhet","All three earned":"Alle tre oppnådd","✓ Earned":"✓ Oppnådd","Every badge earned":"Alle merker oppnådd","Every entry found":"Alt er funnet","✓ Reached":"✓ Nådd",
 "Nothing matches. Clear the search or filters.":"Ingen treff. Tøm søket eller filtrene.",
-"Loading your sightings…":"Laster funnene dine …","This browser can't save. Sightings will be lost on closing.":"Nettleseren kan ikke lagre. Funnene går tapt når du lukker.","Couldn't save that change. Check your signal and try again.":"Kunne ikke lagre endringen. Sjekk dekningen og prøv igjen.","That change didn't save. Please try again.":"Endringen ble ikke lagret. Prøv igjen.","Uploading photo…":"Laster opp bildet …","Photo added.":"Bildet er lagt til.","Couldn't add that photo. Try a JPEG or PNG, and check your signal.":"Kunne ikke legge til bildet. Prøv JPEG eller PNG, og sjekk dekningen.","Sightings are saved in this browser only.":"Funnene lagres bare i denne nettleseren.","Sightings are saved to your account.":"Funnene lagres på kontoen din.","Couldn't load your sightings. Reopen the page when you have signal.":"Kunne ikke laste funnene. Åpne siden igjen når du har dekning."};
+"Loading your sightings…":"Laster funnene dine …","This browser can't save. Sightings will be lost on closing.":"Nettleseren kan ikke lagre. Funnene går tapt når du lukker.","Couldn't save that change. Please try again.":"Kunne ikke lagre endringen. Prøv igjen.","That change didn't save. Please try again.":"Endringen ble ikke lagret. Prøv igjen.","Uploading photo…":"Laster opp bildet …","Photo added.":"Bildet er lagt til.","Couldn't add that photo. Try a JPEG or PNG.":"Kunne ikke legge til bildet. Prøv JPEG eller PNG.","Sightings are saved in this browser only.":"Funnene lagres bare i denne nettleseren.","Sightings are saved on this phone.":"Funnene lagres på denne telefonen.","Couldn't load your sightings. Reopen the app.":"Kunne ikke laste funnene. Åpne appen på nytt."};
 const L=s=>LANG==="no"?NB[s]??s:s;
 const NO=(en,no)=>LANG==="no"?no:en;
 // Short stat values such as "15–25 years" or "Spring dawn"
@@ -223,7 +273,7 @@ async function save(id,val){
  if(up>was)won.unshift({rank:up,from:was});
  if(won.length){const idle=!queue.length;queue.push(...won);if(idle)celebrate()}
  if(!col){local();return}
- try{const ref=col.doc(toKey(id));val?await ref.set(val):await ref.delete()}catch(e){setStatus("Couldn't save that change. Check your signal and try again.");toast(L("That change didn't save. Please try again."))}
+ try{const ref=col.doc(toKey(id));val?await ref.set(val):await ref.delete()}catch(e){setStatus("Couldn't save that change. Please try again.");toast(L("That change didn't save. Please try again."))}
 }
 function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
 async function shrink(file){
@@ -307,7 +357,7 @@ async function addPhoto(a,file){
   const up=await assets.upload(await shrink(file)),r=rec[a.id]||{},old=r.photo;
   await save(a.id,{...r,seen:true,date:r.date||today(),photo:up.id});
   drop(old);setStatus("Photo added.");
- }catch(e){setStatus("Couldn't add that photo. Try a JPEG or PNG, and check your signal.")}
+ }catch(e){setStatus("Couldn't add that photo. Try a JPEG or PNG.")}
 }
 function classify(a){
  const[k,c,o,f]=TAX[a.no];
@@ -458,9 +508,9 @@ render();
   col=db.collection("data/users/"+uid);
   col.onSnapshot(s=>{
    rec={};for(const d of s.docs)rec[fromKey(d.id)]={...d.data()};
-   ready=true;setStatus("Sightings are saved to your account.");
+   ready=true;setStatus("Sightings are saved on this phone.");
    if(!document.activeElement?.closest(".d"))render();
-  },()=>{setStatus("Couldn't load your sightings. Reopen the page when you have signal.")});
+  },()=>{setStatus("Couldn't load your sightings. Reopen the app.")});
  }catch(e){useLocal()}
 })();
 $("rankbtn").onclick=()=>{$("ranks").showModal();$("ranks").scrollTop=0};
