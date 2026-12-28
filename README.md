@@ -5,8 +5,15 @@
 <p align="center"><b>500 Norwegian animals, plants and fungi to find, one walk at a time.</b><br>In English and Norwegian. Works offline on Android and iPhone.</p>
 
 <p align="center">
-  <a href="https://github.com/iesope/Skogslogg/raw/main/Skogslogg.apk"><b>⬇ Download for Android</b></a> &nbsp;·&nbsp; <a href="#install-on-iphone-or-ipad"><b>Add to iPhone</b></a>
+  <a href="https://iesope.github.io/Skogslogg/"><img src="docs/btn-demo.png" alt="TRY DEMO" width="166"></a>
 </p>
+
+<p align="center">
+  <a href="https://github.com/iesope/Skogslogg/raw/main/Skogslogg.apk"><img src="docs/btn-android.png" alt="Download for Android" width="229"></a>&nbsp;
+  <a href="#install-on-iphone-or-ipad"><img src="docs/btn-iphone.png" alt="Add to iPhone" width="165"></a>
+</p>
+
+<p align="center"><sub>The demo runs in your browser. Anything you mark there stays in that browser.</sub></p>
 
 ---
 
